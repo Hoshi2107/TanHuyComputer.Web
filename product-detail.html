@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">Chi Tiết Sản Phẩm – TanHuy Computer</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="header">
+  <div class="header-top">🚀 Miễn phí vận chuyển từ 500.000đ | Bảo hành chính hãng</div>
+  <div class="header-main"><div class="container"><div class="header-inner">
+    <a href="/index.html" class="logo"><div class="logo-icon">💻</div>TanHuy<span>Computer</span></a>
+    <form class="search-bar" id="search-form"><input type="text" id="search-input" placeholder="Tìm kiếm..."><button type="submit" class="search-btn">🔍</button></form>
+    <div class="header-actions">
+      <a href="/cart.html" class="header-btn"><span class="icon">🛒</span><span class="label">Giỏ hàng</span><span class="cart-count" id="cart-count" style="display:none">0</span></a>
+      <a href="/login.html" class="header-btn btn btn-primary btn-sm" id="btn-login">Đăng nhập</a>
+      <div class="header-btn" id="user-menu" style="display:none;position:relative">
+        <img class="user-avatar" id="user-avatar" src="" alt="U">
+        <span class="label" id="user-name"></span>
+        <div class="dropdown-menu" style="right:0;left:auto;min-width:180px">
+          <a href="/profile.html" class="dropdown-link">👤 Tài khoản</a>
+          <a href="/orders.html" class="dropdown-link">📦 Đơn hàng</a>
+          <a href="#" class="dropdown-link" data-action="logout">🚪 Đăng xuất</a>
+        </div>
+      </div>
+    </div>
+  </div></div></div>
+  <nav class="navbar"><div class="container"><ul class="nav-list">
+    <li><a href="/index.html" class="nav-link">🏠 Trang chủ</a></li>
+    <li><a href="/products.html" class="nav-link">🏷️ Sản phẩm</a></li>
+  </ul></div></nav>
+</header>
+
+<div class="container" style="padding-top:24px;padding-bottom:48px">
+  <!-- Breadcrumb -->
+  <nav id="breadcrumb" style="font-size:.85rem;color:var(--text-muted);margin-bottom:24px">
+    <a href="/index.html" style="color:var(--primary)">Trang chủ</a> /
+    <a href="/products.html" style="color:var(--primary)">Sản phẩm</a> /
+    <span id="bc-product">...</span>
+  </nav>
+
+  <!-- LOADING STATE -->
+  <div id="product-loading">
+    <div class="product-detail-layout">
+      <div class="skeleton" style="height:480px;border-radius:16px"></div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="skeleton" style="height:36px;border-radius:8px"></div>
+        <div class="skeleton" style="height:24px;width:60%;border-radius:8px"></div>
+        <div class="skeleton" style="height:48px;border-radius:8px"></div>
+        <div class="skeleton" style="height:80px;border-radius:8px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT DETAIL -->
+  <div id="product-detail" style="display:none">
+    <div class="product-detail-layout">
+      <!-- Gallery -->
+      <div class="product-gallery">
+        <div class="gallery-main"><img id="main-image" src="" alt=""></div>
+        <div class="gallery-thumbs" id="gallery-thumbs"></div>
+      </div>
+      <!-- Info -->
+      <div class="product-info">
+        <span class="product-detail-brand" id="detail-brand"></span>
+        <h1 class="product-detail-name" id="detail-name"></h1>
+        <div class="product-rating">
+          <span class="stars" id="detail-stars" style="color:#f59e0b;font-size:1rem"></span>
+          <span class="rating-count" id="detail-reviews"></span>
+          <span style="color:var(--text-muted);font-size:.82rem" id="detail-sold"></span>
+        </div>
+        <div class="product-detail-price">
+          <span class="detail-price-sale" id="detail-sale-price"></span>
+          <span class="detail-price-original" id="detail-original-price"></span>
+          <span class="detail-discount" id="detail-discount"></span>
+        </div>
+        <div class="stock-info">
+          <span class="stock-dot" id="stock-dot"></span>
+          <span id="stock-text"></span>
+        </div>
+
+        <!-- Qty + CTA -->
+        <div>
+          <div style="font-size:.87rem;font-weight:600;margin-bottom:8px">Số lượng:</div>
+          <div class="qty-selector">
+            <button class="qty-btn" onclick="changeQty(-1)">−</button>
+            <input type="number" class="qty-input" id="qty-input" value="1" min="1">
+            <button class="qty-btn" onclick="changeQty(1)">+</button>
+          </div>
+        </div>
+
+        <div class="product-cta" style="grid-template-columns:1fr 1fr auto">
+          <button class="btn btn-primary btn-lg" onclick="addToCartDetail()">🛒 Thêm vào giỏ</button>
+          <button class="btn btn-secondary btn-lg" onclick="buyNow()">⚡ Mua ngay</button>
+          <button class="btn btn-wishlist" id="btn-wishlist" onclick="toggleWishlistDetail()" title="Yêu thích">❤️</button>
+        </div>
+
+        <!-- Policies -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div style="background:var(--bg-gray);border-radius:10px;padding:12px;font-size:.82rem">
+            <div style="font-weight:700;margin-bottom:4px">🛡️ Bảo hành</div>
+            <div id="warranty-text" style="color:var(--text-secondary)">Đang tải...</div>
+          </div>
+          <div style="background:var(--bg-gray);border-radius:10px;padding:12px;font-size:.82rem">
+            <div style="font-weight:700;margin-bottom:4px">🔄 Đổi trả</div>
+            <div id="return-text" style="color:var(--text-secondary)">Đang tải...</div>
+          </div>
+        </div>
+
+        <!-- Share/category -->
+        <div style="font-size:.82rem;color:var(--text-muted)">
+          Danh mục: <a id="detail-category" href="#" style="color:var(--primary)"></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="product-tabs" style="margin-top:40px">
+      <div class="tab-list">
+        <button class="tab-btn active" onclick="switchTab('description')">📝 Mô tả</button>
+        <button class="tab-btn" onclick="switchTab('specs')">⚙️ Thông số</button>
+        <button class="tab-btn" onclick="switchTab('reviews')">⭐ Đánh giá (<span id="tab-review-count">0</span>)</button>
+      </div>
+      <div class="tab-content">
+        <div class="tab-pane active" id="tab-description"><div id="description-content" style="line-height:1.8;color:var(--text-secondary)"></div></div>
+        <div class="tab-pane" id="tab-specs"><table class="specs-table" id="specs-table"></table></div>
+        <div class="tab-pane" id="tab-reviews">
+          <div id="reviews-summary" class="reviews-summary" style="display:none"></div>
+          <div id="reviews-list"></div>
+          <div id="review-form-section"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOT FOUND -->
+  <div id="product-notfound" class="empty-state" style="display:none">
+    <div class="empty-state-icon">😕</div>
+    <h3>Sản phẩm không tìm thấy</h3>
+    <p>Sản phẩm này có thể đã bị xóa hoặc không tồn tại.</p>
+    <a href="/products.html" class="btn btn-primary">← Quay lại danh sách</a>
+  </div>
+</div>
+
+<footer style="background:#111827;color:rgba(255,255,255,.7);text-align:center;padding:20px;margin-top:40px">
+  © 2024 TanHuy Computer. <a href="/index.html" style="color:var(--primary)">Trang chủ</a>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/product-detail.js"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thanh toán - TanHuy Computer</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+  <style>
+    .checkout-container { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; margin: 40px auto; }
+    .checkout-section { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 20px; }
+    .section-title { font-size: 1.25rem; font-weight: 600; margin-bottom: 15px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    
+    .form-group { margin-bottom: 15px; }
+    .form-label { display: block; margin-bottom: 5px; font-weight: 500; font-size: 0.95rem; }
+    .form-control { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 4px; }
+    .form-control:focus { border-color: var(--primary); outline: none; }
+    
+    .address-card { border: 1px solid var(--border); padding: 15px; border-radius: 6px; margin-bottom: 10px; cursor: pointer; display: flex; align-items: flex-start; gap: 10px; }
+    .address-card.selected { border-color: var(--primary); background-color: #eff6ff; }
+    
+    .payment-method { border: 1px solid var(--border); padding: 15px; border-radius: 6px; margin-bottom: 10px; cursor: pointer; display: flex; align-items: center; gap: 10px; }
+    .payment-method.selected { border-color: var(--primary); background-color: #eff6ff; }
+    
+    .order-summary-item { display: flex; justify-content: space-between; margin-bottom: 15px; }
+    .order-product { display: flex; gap: 15px; margin-bottom: 15px; border-bottom: 1px dashed var(--border); padding-bottom: 15px; }
+    .order-product img { width: 60px; height: 60px; object-fit: cover; border-radius: 4px; }
+    
+    .coupon-flex { display: flex; gap: 10px; }
+    
+    .summary-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.95rem; }
+    .summary-total { display: flex; justify-content: space-between; margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border); font-size: 1.2rem; font-weight: 700; color: var(--primary); }
+    
+    @media (max-width: 768px) {
+        .checkout-container { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER (Giữ nguyên header) -->
+<header class="header">
+  <div class="header-main">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">💻</div>
+          TanHuy<span>Computer</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="checkout-container">
+    <div class="checkout-left">
+      <!-- Address Section -->
+      <div class="checkout-section">
+        <h2 class="section-title">1. Địa chỉ giao hàng</h2>
+        <div id="address-list">
+           <!-- Loaded from JS -->
+           <p class="text-muted">Đang tải địa chỉ...</p>
+        </div>
+        <button id="btn-new-address" class="btn btn-outline btn-sm" style="margin-top: 10px;">+ Thêm địa chỉ mới</button>
+        
+        <div id="new-address-form" style="display: none; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border);">
+            <div class="form-group">
+                <label class="form-label">Tên người nhận</label>
+                <input type="text" id="addr-name" class="form-control">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Điện thoại</label>
+                <input type="tel" id="addr-phone" class="form-control">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Địa chỉ chi tiết</label>
+                <textarea id="addr-detail" class="form-control" rows="3"></textarea>
+            </div>
+            <button id="btn-save-address" class="btn btn-primary btn-sm">Lưu địa chỉ</button>
+            <button id="btn-cancel-address" class="btn btn-outline btn-sm">Hủy</button>
+        </div>
+      </div>
+
+      <!-- Payment Section -->
+      <div class="checkout-section">
+        <h2 class="section-title">2. Phương thức thanh toán</h2>
+        <div class="payment-method selected" data-method="1">
+            <input type="radio" name="payment" value="1" checked>
+            <div>
+                <strong>Thanh toán khi nhận hàng (COD)</strong>
+                <div style="font-size: 0.85rem; color: var(--text-secondary);">Thanh toán bằng tiền mặt khi giao hàng.</div>
+            </div>
+        </div>
+        <div class="payment-method" data-method="2">
+            <input type="radio" name="payment" value="2">
+            <div>
+                <strong>Chuyển khoản ngân hàng</strong>
+                <div style="font-size: 0.85rem; color: var(--text-secondary);">Chuyển khoản trước để được xử lý đơn nhanh hơn.</div>
+            </div>
+        </div>
+        <div class="payment-method" data-method="3">
+            <input type="radio" name="payment" value="3">
+            <div>
+                <strong>Ví MoMo</strong>
+            </div>
+        </div>
+        <div class="payment-method" data-method="4">
+            <input type="radio" name="payment" value="4">
+            <div>
+                <strong>Ví ZaloPay</strong>
+            </div>
+        </div>
+      </div>
+
+      <div class="checkout-section">
+        <h2 class="section-title">Ghi chú đơn hàng (Tùy chọn)</h2>
+        <textarea id="order-note" class="form-control" rows="3" placeholder="Ghi chú về giao hàng, xuất hóa đơn..."></textarea>
+      </div>
+    </div>
+
+    <!-- Order Summary -->
+    <div class="checkout-right">
+      <div class="checkout-section">
+        <h2 class="section-title">Đơn hàng của bạn</h2>
+        <div id="checkout-products">
+            <p class="text-muted">Đang tải giỏ hàng...</p>
+        </div>
+
+        <div style="margin-top: 20px; margin-bottom: 20px;">
+            <label class="form-label">Mã giảm giá</label>
+            <div class="coupon-flex">
+                <input type="text" id="coupon-code" class="form-control" placeholder="Nhập mã">
+                <button id="btn-apply-coupon" class="btn btn-outline">Áp dụng</button>
+            </div>
+            <div id="coupon-msg" style="margin-top: 5px; font-size: 0.85rem;"></div>
+        </div>
+
+        <div class="summary-details">
+            <div class="summary-row">
+                <span>Tạm tính</span>
+                <span id="summary-subtotal">0đ</span>
+            </div>
+            <div class="summary-row" id="row-discount" style="display: none; color: #16a34a;">
+                <span>Giảm giá</span>
+                <span id="summary-discount">-0đ</span>
+            </div>
+            <div class="summary-row">
+                <span>Phí vận chuyển</span>
+                <span>Miễn phí</span>
+            </div>
+            <div class="summary-total">
+                <span>Tổng cộng</span>
+                <span id="summary-total">0đ</span>
+            </div>
+        </div>
+
+        <button id="btn-place-order" class="btn btn-primary" style="width: 100%; margin-top: 20px; font-size: 1.1rem; padding: 12px;">ĐẶT HÀNG</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="js/api.js"></script>
+<script src="js/checkout.js"></script>
+</body>
+</html>

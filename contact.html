@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liên hệ - TanHuy Computer</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+  <style>
+    .page-title { font-size: 2rem; font-weight: 700; margin-bottom: 10px; text-align: center; }
+    .page-subtitle { text-align: center; color: #666; margin-bottom: 40px; font-size: 1.1rem; }
+    
+    .contact-container { display: grid; grid-template-columns: 1fr 1.5fr; gap: 40px; margin-bottom: 60px; }
+    
+    .contact-info { background: #1a56db; color: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 4px 15px rgba(26, 86, 219, 0.2); }
+    .contact-info h3 { font-size: 1.5rem; margin-bottom: 25px; }
+    .info-item { display: flex; gap: 15px; margin-bottom: 25px; }
+    .info-icon { font-size: 1.5rem; }
+    .info-text strong { display: block; font-size: 1.1rem; margin-bottom: 5px; }
+    .info-text p { font-size: 0.95rem; opacity: 0.9; }
+    
+    .contact-form { padding: 40px; background: #fff; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid var(--border); }
+    .form-group { margin-bottom: 20px; }
+    .form-label { display: block; margin-bottom: 8px; font-weight: 500; }
+    .form-control { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit; }
+    .form-control:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.1); }
+    textarea.form-control { resize: vertical; min-height: 120px; }
+    
+    .alert-success { background: #dcfce7; color: #166534; padding: 15px; border-radius: 6px; margin-bottom: 20px; display: none; }
+    .alert-error { background: #fee2e2; color: #b91c1c; padding: 15px; border-radius: 6px; margin-bottom: 20px; display: none; }
+    
+    @media (max-width: 768px) {
+        .contact-container { grid-template-columns: 1fr; }
+        .contact-info, .contact-form { padding: 25px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-main">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">💻</div>
+          TanHuy<span>Computer</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container" style="padding: 40px 15px;">
+  <h1 class="page-title">Liên Hệ Với Chúng Tôi</h1>
+  <p class="page-subtitle">Chúng tôi luôn sẵn sàng lắng nghe và giải đáp mọi thắc mắc của bạn.</p>
+  
+  <div class="contact-container">
+    <div class="contact-info">
+      <h3>Thông Tin Liên Hệ</h3>
+      <div class="info-item">
+        <div class="info-icon">📍</div>
+        <div class="info-text">
+            <strong>Trụ sở chính</strong>
+            <p id="ct-address">123 Đường ABC, Phường XYZ, Quận 1, TP.HCM</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📞</div>
+        <div class="info-text">
+            <strong>Hotline hỗ trợ</strong>
+            <p id="ct-phone">1900 1234 - 0909 123 456</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">✉️</div>
+        <div class="info-text">
+            <strong>Email</strong>
+            <p id="ct-email">support@tanhuycomputer.vn</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">🕐</div>
+        <div class="info-text">
+            <strong>Thời gian làm việc</strong>
+            <p>Thứ 2 - Thứ 7: 8h00 - 20h00<br>Chủ nhật: 8h30 - 18h00</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="contact-form">
+      <h3>Gửi Lời Nhắn</h3>
+      <div id="contact-success" class="alert-success">Cảm ơn bạn. Lời nhắn đã được gửi thành công!</div>
+      <div id="contact-error" class="alert-error"></div>
+      
+      <form id="form-contact">
+        <div class="form-group">
+            <label class="form-label">Họ và tên *</label>
+            <input type="text" id="ipt-name" class="form-control" required placeholder="Nhập họ tên của bạn">
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div class="form-group">
+                <label class="form-label">Email *</label>
+                <input type="email" id="ipt-email" class="form-control" required placeholder="Nhập email">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Số điện thoại *</label>
+                <input type="tel" id="ipt-phone" class="form-control" required placeholder="Nhập số điện thoại">
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Nội dung *</label>
+            <textarea id="ipt-content" class="form-control" required placeholder="Nhập nội dung bạn cần hỗ trợ..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 1.1rem; border-radius: 6px;">Gửi Tin Nhắn</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<script src="js/api.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+    // 1. Tải settings
+    try {
+        const res = await apiCall('/settings');
+        if (res && res.data) {
+            if(res.data.address) document.getElementById('ct-address').textContent = res.data.address;
+            if(res.data.phone) document.getElementById('ct-phone').textContent = res.data.phone;
+            if(res.data.email) document.getElementById('ct-email').textContent = res.data.email;
+        }
+    } catch (err) {
+        console.log('Failed to load settings', err);
+    }
+
+    // 2. Xử lý form
+    document.getElementById('form-contact').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const msgSuccess = document.getElementById('contact-success');
+        const msgError = document.getElementById('contact-error');
+        
+        msgSuccess.style.display = 'none';
+        msgError.style.display = 'none';
+        
+        const payload = {
+            fullName: document.getElementById('ipt-name').value,
+            email: document.getElementById('ipt-email').value,
+            phone: document.getElementById('ipt-phone').value,
+            content: document.getElementById('ipt-content').value
+        };
+
+        try {
+            const btn = e.target.querySelector('button[type="submit"]');
+            btn.disabled = true;
+            btn.textContent = 'Đang gửi...';
+
+            await apiCall('/contact', 'POST', payload);
+            
+            msgSuccess.style.display = 'block';
+            e.target.reset();
+            
+            btn.disabled = false;
+            btn.textContent = 'Gửi Tin Nhắn';
+        } catch (err) {
+            msgError.textContent = err.message || 'Gửi thất bại. Vui lòng thử lại sau.';
+            msgError.style.display = 'block';
+            
+            const btn = e.target.querySelector('button[type="submit"]');
+            btn.disabled = false;
+            btn.textContent = 'Gửi Tin Nhắn';
+        }
+    });
+});
+</script>
+</body>
+</html>

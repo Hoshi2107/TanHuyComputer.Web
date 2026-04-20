@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giỏ Hàng – TanHuy Computer</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="header">
+  <div class="header-top">🚀 Miễn phí vận chuyển từ 500.000đ</div>
+  <div class="header-main"><div class="container"><div class="header-inner">
+    <a href="/index.html" class="logo"><div class="logo-icon">💻</div>TanHuy<span>Computer</span></a>
+    <form class="search-bar" id="search-form"><input type="text" id="search-input" placeholder="Tìm kiếm..."><button type="submit" class="search-btn">🔍</button></form>
+    <div class="header-actions">
+      <a href="/cart.html" class="header-btn"><span class="icon">🛒</span><span class="label">Giỏ hàng</span><span class="cart-count" id="cart-count" style="display:none">0</span></a>
+      <a href="/login.html" class="header-btn btn btn-primary btn-sm" id="btn-login">Đăng nhập</a>
+      <div class="header-btn" id="user-menu" style="display:none;position:relative">
+        <img class="user-avatar" id="user-avatar" src="" alt="U">
+        <span class="label" id="user-name"></span>
+        <div class="dropdown-menu" style="right:0;left:auto;min-width:180px">
+          <a href="/profile.html" class="dropdown-link">👤 Tài khoản</a>
+          <a href="/orders.html" class="dropdown-link">📦 Đơn hàng</a>
+          <a href="#" class="dropdown-link" data-action="logout">🚪 Đăng xuất</a>
+        </div>
+      </div>
+    </div>
+  </div></div></div>
+</header>
+
+<div class="container" style="padding:28px 20px 60px">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+    <h1 style="font-size:1.6rem;font-weight:800;margin:0">🛒 Giỏ Hàng Của Bạn</h1>
+    <a href="index.html" class="btn btn-outline btn-sm">🏠 Về trang chủ</a>
+  </div>
+  <div id="cart-empty" class="empty-state" style="display:none">
+    <div class="empty-state-icon">🛒</div>
+    <h3>Giỏ hàng đang trống</h3>
+    <p>Hãy khám phá các sản phẩm tuyệt vời của chúng tôi!</p>
+    <a href="/products.html" class="btn btn-primary">🛍️ Tiếp tục mua sắm</a>
+  </div>
+  <div id="cart-content" style="display:none">
+    <div class="cart-layout">
+      <!-- Cart Table -->
+      <div>
+        <div class="cart-table">
+          <div class="cart-table-header">
+            <span>Sản phẩm</span><span>Đơn giá</span><span>Số lượng</span><span>Thành tiền</span><span></span>
+          </div>
+          <div id="cart-items"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:16px;flex-wrap:wrap;gap:10px">
+          <a href="/products.html" class="btn btn-outline">← Tiếp tục mua sắm</a>
+          <button class="btn btn-danger btn-sm" onclick="clearCart()">🗑️ Xóa tất cả</button>
+        </div>
+      </div>
+      <!-- Summary -->
+      <div class="order-summary">
+        <h3>📋 Tóm Tắt Đơn Hàng</h3>
+        <div class="coupon-form">
+          <input type="text" id="coupon-input" placeholder="Nhập mã giảm giá..." style="text-transform:uppercase">
+          <button class="btn btn-outline btn-sm" onclick="applyCoupon()">Áp dụng</button>
+        </div>
+        <div id="coupon-result" style="font-size:.82rem;margin-bottom:10px"></div>
+        <div class="summary-row"><span>Tạm tính</span><span id="subtotal">0đ</span></div>
+        <div class="summary-row" id="discount-row" style="display:none"><span>Giảm giá</span><span id="discount-amount" style="color:var(--danger)">-0đ</span></div>
+        <div class="summary-row"><span>Phí vận chuyển</span><span id="shipping-fee">30.000đ</span></div>
+        <div class="summary-row summary-total"><span>Tổng cộng</span><span id="total-amount" style="color:var(--primary)">0đ</span></div>
+        <button class="btn btn-primary btn-lg btn-full mt-3" onclick="proceedCheckout()">
+          Tiến hành thanh toán →
+        </button>
+        <div style="margin-top:14px;text-align:center">
+          <div style="display:flex;justify-content:center;gap:12px;font-size:1.5rem;margin-bottom:6px">💳 🏦 📱</div>
+          <p style="font-size:.78rem;color:var(--text-muted)">COD · Chuyển khoản · MoMo · ZaloPay</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer style="background:#111827;color:rgba(255,255,255,.7);text-align:center;padding:20px">
+  © 2024 TanHuy Computer
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/cart.js"></script>
+</body>
+</html>

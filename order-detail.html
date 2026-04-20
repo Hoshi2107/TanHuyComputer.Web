@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi tiết đơn hàng - TanHuy Computer</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+  <style>
+    .page-container { max-width: 1000px; margin: 40px auto; padding: 0 15px; }
+    .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .page-title { font-size: 1.5rem; font-weight: 600; }
+    
+    .grid-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+    .section-card { background: #fff; border-radius: 8px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 20px; }
+    .section-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    
+    .badge { padding: 5px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 500; display: inline-block; }
+    .badge-blue { background: #dbeafe; color: #1e40af; }
+    .badge-yellow { background: #fef08a; color: #854d0e; }
+    .badge-orange { background: #ffedd5; color: #c2410c; }
+    .badge-green { background: #dcfce7; color: #166534; }
+    .badge-red { background: #fee2e2; color: #991b1b; }
+    
+    .timeline { padding-left: 20px; border-left: 2px solid var(--border); margin-top: 15px; }
+    .timeline-item { position: relative; padding-bottom: 15px; }
+    .timeline-item::before { content: ''; position: absolute; left: -26px; top: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--border); border: 2px solid #fff; }
+    .timeline-item.active::before { background: var(--primary); }
+    .timeline-date { font-size: 0.85rem; color: #666; margin-bottom: 4px; }
+    .timeline-content { font-weight: 500; font-size: 0.95rem; }
+    
+    .product-list { display: flex; flex-direction: column; gap: 15px; }
+    .product-item { display: flex; gap: 15px; padding-bottom: 15px; border-bottom: 1px dashed var(--border); }
+    .product-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .product-item img { width: 70px; height: 70px; object-fit: cover; border-radius: 4px; border: 1px solid var(--border); }
+    
+    .summary-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.95rem; }
+    .summary-total { display: flex; justify-content: space-between; margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border); font-size: 1.2rem; font-weight: 700; color: var(--primary); }
+    
+    .info-row { display: flex; margin-bottom: 8px; font-size: 0.95rem; }
+    .info-label { width: 120px; color: #666; }
+    .info-value { flex: 1; font-weight: 500; }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-main">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">💻</div>
+          TanHuy<span>Computer</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="page-container">
+  <div class="page-header">
+    <h1 class="page-title">📄 Chi tiết đơn hàng <span id="detail-order-code" style="color: var(--primary)"></span></h1>
+    <a href="orders.html" class="btn btn-outline btn-sm">⬅ Quay lại</a>
+  </div>
+  
+  <div class="grid-layout">
+    <div class="column-left">
+      <div class="section-card">
+        <h2 class="section-title">Thông tin giao hàng</h2>
+        <div class="info-row">
+            <div class="info-label">Trạng thái:</div>
+            <div class="info-value" id="detail-status"></div>
+        </div>
+        <div class="info-row">
+            <div class="info-label">Ngày đặt:</div>
+            <div class="info-value" id="detail-date"></div>
+        </div>
+        <div class="info-row">
+            <div class="info-label">Người nhận:</div>
+            <div class="info-value" id="detail-name"></div>
+        </div>
+        <div class="info-row">
+            <div class="info-label">Điện thoại:</div>
+            <div class="info-value" id="detail-phone"></div>
+        </div>
+        <div class="info-row">
+            <div class="info-label">Địa chỉ:</div>
+            <div class="info-value" id="detail-address"></div>
+        </div>
+        <div class="info-row" id="row-note" style="display:none">
+            <div class="info-label">Ghi chú:</div>
+            <div class="info-value" id="detail-note"></div>
+        </div>
+      </div>
+      
+      <div class="section-card">
+        <h2 class="section-title">Danh sách sản phẩm</h2>
+        <div class="product-list" id="detail-products">
+            <p class="text-muted">Đang tải...</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="column-right">
+      <div class="section-card">
+        <h2 class="section-title">Thanh toán</h2>
+        <div class="info-row" style="margin-bottom: 15px;">
+            <div class="info-label" style="width: auto; margin-right: 15px;">Phương thức:</div>
+            <div class="info-value" id="detail-payment-method"></div>
+        </div>
+        <div class="summary-details">
+            <div class="summary-row">
+                <span>Tạm tính</span>
+                <span id="detail-subtotal"></span>
+            </div>
+            <div class="summary-row" id="detail-row-discount" style="display:none; color: #16a34a;">
+                <span>Giảm giá</span>
+                <span id="detail-discount"></span>
+            </div>
+            <div class="summary-row">
+                <span>Phí vận chuyển</span>
+                <span>Miễn phí</span>
+            </div>
+            <div class="summary-total">
+                <span>Tổng cộng</span>
+                <span id="detail-total"></span>
+            </div>
+        </div>
+      </div>
+      
+      <div class="section-card">
+        <h2 class="section-title">Lịch sử đơn hàng</h2>
+        <div class="timeline" id="detail-timeline">
+            <!-- Loaded by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="js/api.js"></script>
+<script src="js/orders.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sản phẩm yêu thích - TanHuy Computer</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+  <style>
+    .page-title { font-size: 1.5rem; font-weight: 600; margin-bottom: 20px; }
+    .wishlist-actions { display: flex; gap: 10px; margin-top: 10px; }
+    .btn-remove-wishlist { background: #fee2e2; color: #dc2626; border: none; padding: 8px; border-radius: 4px; cursor: pointer; flex: 1; font-size: 0.9rem; }
+    .btn-add-cart-wishlist { background: var(--primary); color: #fff; border: none; padding: 8px; border-radius: 4px; cursor: pointer; flex: 2; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-main">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">💻</div>
+          TanHuy<span>Computer</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container" style="padding: 40px 15px; min-height: 50vh;">
+  <h1 class="page-title">❤️ Sản phẩm yêu thích</h1>
+  
+  <div class="grid-4" id="wishlist-grid">
+    <p class="text-muted" style="grid-column: 1/-1;">Đang tải dữ liệu...</p>
+  </div>
+</main>
+
+<script src="js/api.js"></script>
+<script src="js/wishlist.js"></script>
+</body>
+</html>

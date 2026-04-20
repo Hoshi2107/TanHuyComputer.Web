@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tài khoản của tôi - TanHuy Computer</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+  <style>
+    .profile-container { display: grid; grid-template-columns: 250px 1fr; gap: 30px; margin: 40px auto; max-width: 1000px; padding: 0 15px; }
+    
+    .profile-sidebar { background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); padding: 20px; overflow: hidden; }
+    .profile-user { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+    .profile-avatar { width: 50px; height: 50px; border-radius: 50%; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; }
+    .profile-menu { list-style: none; padding: 0; margin: 0; }
+    .profile-menu li { margin-bottom: 5px; }
+    .profile-menu a { display: block; padding: 10px 15px; border-radius: 4px; color: var(--text); font-weight: 500; cursor: pointer; }
+    .profile-menu a:hover, .profile-menu a.active { background: #eff6ff; color: var(--primary); }
+    
+    .profile-content { background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); padding: 30px; }
+    
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+    .tab-title { font-size: 1.25rem; font-weight: 600; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    
+    .form-group { margin-bottom: 15px; max-width: 500px; }
+    .form-label { display: block; margin-bottom: 5px; font-weight: 500; font-size: 0.95rem; }
+    .form-control { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 4px; }
+    
+    .address-card { border: 1px solid var(--border); border-radius: 8px; padding: 15px; margin-bottom: 15px; position: relative; }
+    .address-badge { position: absolute; top: 15px; right: 15px; background: var(--primary); color: #fff; font-size: 0.75rem; padding: 3px 8px; border-radius: 10px; }
+    .address-actions { margin-top: 15px; padding-top: 10px; border-top: 1px dashed var(--border); display: flex; gap: 10px; }
+    
+    @media (max-width: 768px) {
+        .profile-container { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-main">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">💻</div>
+          TanHuy<span>Computer</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="page-container" style="min-height: 60vh;">
+  <div class="profile-container">
+    <!-- Sidebar -->
+    <div class="profile-sidebar">
+      <div class="profile-user">
+        <div class="profile-avatar" id="sidebar-avatar">U</div>
+        <div>
+          <div style="font-weight: 600;" id="sidebar-name">Loading...</div>
+          <div style="font-size: 0.85rem; color: #666;" id="sidebar-email">Loading...</div>
+        </div>
+      </div>
+      <a href="index.html" class="btn btn-outline btn-full" style="margin-bottom: 20px;">🏠 Về trang chủ</a>
+      <ul class="profile-menu">
+        <li><a class="tab-link active" data-tab="tab-info">👤 Thông tin cá nhân</a></li>
+        <li><a class="tab-link" data-tab="tab-password">🔐 Đổi mật khẩu</a></li>
+        <li><a class="tab-link" data-tab="tab-address">📍 Địa chỉ giao hàng</a></li>
+      </ul>
+    </div>
+    
+    <!-- Content -->
+    <div class="profile-content">
+      
+      <!-- TAB 1: Info -->
+      <div id="tab-info" class="tab-pane active">
+        <h2 class="tab-title">Hồ Sơ Của Tôi</h2>
+        <form id="form-profile">
+            <div id="profile-msg" style="margin-bottom: 15px; font-weight: 500;"></div>
+            <div class="form-group">
+                <label class="form-label">Email đăng nhập</label>
+                <input type="email" id="pf-email" class="form-control" disabled style="background: #f8fafc; cursor: not-allowed;">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Họ và tên</label>
+                <input type="text" id="pf-name" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Số điện thoại</label>
+                <input type="tel" id="pf-phone" class="form-control">
+            </div>
+            <button type="submit" class="btn btn-primary">Lưu Thay Đổi</button>
+        </form>
+      </div>
+
+      <!-- TAB 2: Password -->
+      <div id="tab-password" class="tab-pane">
+        <h2 class="tab-title">Đổi Mật Khẩu</h2>
+        <form id="form-password">
+            <div id="pwd-msg" style="margin-bottom: 15px; font-weight: 500;"></div>
+            <div class="form-group">
+                <label class="form-label">Mật khẩu hiện tại</label>
+                <input type="password" id="old-pwd" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Mật khẩu mới</label>
+                <input type="password" id="new-pwd" class="form-control" minlength="6" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Xác nhận mật khẩu mới</label>
+                <input type="password" id="confirm-pwd" class="form-control" minlength="6" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Cập Nhật Mật Khẩu</button>
+        </form>
+      </div>
+
+      <!-- TAB 3: Address -->
+      <div id="tab-address" class="tab-pane">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px;">
+            <h2 class="tab-title" style="border: none; margin: 0; padding: 0;">Địa Chỉ Của Tôi</h2>
+            <button id="btn-add-address" class="btn btn-primary btn-sm">+ Thêm địa chỉ mới</button>
+        </div>
+        
+        <div id="address-list">
+            <p class="text-muted">Đang tải...</p>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</main>
+
+<!-- Address Modal -->
+<div class="modal-overlay" id="address-modal">
+  <div class="modal" style="max-width: 500px;">
+    <div class="modal-header">
+      <h3 class="modal-title" id="addr-modal-title">Thêm địa chỉ mới</h3>
+      <button class="modal-close" onclick="document.getElementById('address-modal').classList.remove('active')">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="form-address">
+        <input type="hidden" id="addr-id">
+        <div class="form-group" style="max-width: 100%;">
+            <label class="form-label">Tên người nhận</label>
+            <input type="text" id="modal-addr-name" class="form-control" required>
+        </div>
+        <div class="form-group" style="max-width: 100%;">
+            <label class="form-label">Số điện thoại</label>
+            <input type="tel" id="modal-addr-phone" class="form-control" required>
+        </div>
+        <div class="form-group" style="max-width: 100%;">
+            <label class="form-label">Địa chỉ cụ thể</label>
+            <textarea id="modal-addr-detail" class="form-control" rows="3" required></textarea>
+        </div>
+        <div>
+            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.95rem;">
+                <input type="checkbox" id="modal-addr-default"> Đặt làm địa chỉ mặc định
+            </label>
+        </div>
+        <div style="margin-top: 20px; display: flex; justify-content: flex-end; gap: 10px;">
+            <button type="button" class="btn btn-outline" onclick="document.getElementById('address-modal').classList.remove('active')">Hủy</button>
+            <button type="submit" class="btn btn-primary">Lưu địa chỉ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/profile.js"></script>
+</body>
+</html>

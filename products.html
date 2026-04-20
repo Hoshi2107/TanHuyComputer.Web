@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sản Phẩm – TanHuy Computer</title>
+  <meta name="description" content="Duyệt toàn bộ sản phẩm Laptop & Phụ Kiện Máy Tính tại TanHuy Computer">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="header">
+  <div class="header-top">🚀 Miễn phí vận chuyển đơn hàng từ 500.000đ | Bảo hành chính hãng 12-36 tháng</div>
+  <div class="header-main"><div class="container"><div class="header-inner">
+    <a href="/index.html" class="logo"><div class="logo-icon">💻</div>TanHuy<span>Computer</span></a>
+    <form class="search-bar" id="search-form"><input type="text" id="search-input" placeholder="Tìm kiếm sản phẩm..."><button type="submit" class="search-btn">🔍</button></form>
+    <div class="header-actions">
+      <a href="/wishlist.html" class="header-btn"><span class="icon">❤️</span><span class="label">Yêu thích</span></a>
+      <a href="/cart.html" class="header-btn"><span class="icon">🛒</span><span class="label">Giỏ hàng</span><span class="cart-count" id="cart-count" style="display:none">0</span></a>
+      <a href="/login.html" class="header-btn btn btn-primary btn-sm" id="btn-login">Đăng nhập</a>
+      <div class="header-btn" id="user-menu" style="display:none;position:relative">
+        <img class="user-avatar" id="user-avatar" src="" alt="U">
+        <span class="label" id="user-name"></span>
+        <div class="dropdown-menu" style="right:0;left:auto;min-width:180px">
+          <a href="/profile.html" class="dropdown-link">👤 Tài khoản</a>
+          <a href="/orders.html" class="dropdown-link">📦 Đơn hàng</a>
+          <a href="/admin/dashboard.html" class="dropdown-link" id="admin-link" style="display:none">⚙️ Quản trị</a>
+          <div style="border-top:1px solid var(--border);margin:4px 0"></div>
+          <a href="#" class="dropdown-link" data-action="logout">🚪 Đăng xuất</a>
+        </div>
+      </div>
+    </div>
+  </div></div></div>
+  <nav class="navbar"><div class="container"><ul class="nav-list">
+    <li><a href="/index.html" class="nav-link">🏠 Trang chủ</a></li>
+    <li><a href="/products.html?categorySlug=laptop" class="nav-link">💻 Laptop</a></li>
+    <li><a href="/products.html?categorySlug=phu-kien-may-tinh" class="nav-link">🖱️ Phụ Kiện</a></li>
+    <li><a href="/products.html" class="nav-link active">🏷️ Tất cả SP</a></li>
+    <li><a href="/about.html" class="nav-link">ℹ️ Giới thiệu</a></li>
+    <li><a href="/contact.html" class="nav-link">📞 Liên hệ</a></li>
+  </ul></div></nav>
+</header>
+
+<div class="container" style="padding-top:28px;padding-bottom:48px">
+  <!-- Breadcrumb -->
+  <nav style="font-size:.85rem;color:var(--text-muted);margin-bottom:20px">
+    <a href="/index.html" style="color:var(--primary)">Trang chủ</a> / <span id="breadcrumb-label">Tất cả sản phẩm</span>
+  </nav>
+
+  <div class="products-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-title">Danh Mục</div>
+        <div id="category-filters"><div class="skeleton" style="height:32px;margin-bottom:6px;border-radius:6px"></div><div class="skeleton" style="height:32px;margin-bottom:6px;border-radius:6px"></div><div class="skeleton" style="height:32px;border-radius:6px"></div></div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-title">Thương Hiệu</div>
+        <div id="brand-filters"><div class="skeleton" style="height:28px;margin-bottom:6px;border-radius:6px"></div></div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-title">Khoảng Giá</div>
+        <div class="price-range-group">
+          <input type="number" id="min-price" placeholder="Từ" min="0" step="100000">
+          <span>–</span>
+          <input type="number" id="max-price" placeholder="Đến" min="0" step="100000">
+        </div>
+        <button class="btn btn-primary btn-sm btn-full mt-2" onclick="applyPriceFilter()">Áp dụng</button>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-title">Đánh Giá</div>
+        <div id="rating-filters">
+          <div class="sidebar-item" onclick="setFilter('minRating','4')"><span>★★★★☆</span>&nbsp;4 sao trở lên</div>
+          <div class="sidebar-item" onclick="setFilter('minRating','3')"><span>★★★☆☆</span>&nbsp;3 sao trở lên</div>
+        </div>
+      </div>
+      <button class="btn btn-outline btn-full btn-sm" onclick="clearFilters()">Xóa bộ lọc</button>
+    </aside>
+
+    <!-- MAIN -->
+    <main>
+      <div class="products-header">
+        <span class="results-count" id="results-count">Đang tải...</span>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="font-size:.85rem;color:var(--text-muted)">Sắp xếp:</span>
+          <select class="sort-select" id="sort-select" onchange="setFilter('sort',this.value)">
+            <option value="newest">Mới nhất</option>
+            <option value="price_asc">Giá tăng dần</option>
+            <option value="price_desc">Giá giảm dần</option>
+            <option value="best_selling">Bán chạy nhất</option>
+          </select>
+          <div style="display:flex;gap:6px">
+            <button id="btn-grid" class="action-btn active" onclick="setView('grid')" title="Lưới">⊞</button>
+            <button id="btn-list" class="action-btn" onclick="setView('list')" title="Danh sách">☰</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active filters -->
+      <div id="active-filters" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px"></div>
+
+      <div class="grid-4" id="products-grid"></div>
+      <div id="pagination" class="pagination"></div>
+    </main>
+  </div>
+</div>
+
+<footer style="background:#111827;color:rgba(255,255,255,.7);text-align:center;padding:20px">
+  © 2024 TanHuy Computer. <a href="/index.html" style="color:var(--primary)">Trang chủ</a>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/products.js"></script>
+</body>
+</html>

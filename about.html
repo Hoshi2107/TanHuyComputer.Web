@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Về chúng tôi - TanHuy Computer</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+  <style>
+    .about-header { background: #1e293b; color: #fff; padding: 60px 0; text-align: center; }
+    .about-header h1 { font-size: 2.5rem; margin-bottom: 15px; }
+    .about-header p { font-size: 1.1rem; opacity: 0.9; max-width: 600px; margin: 0 auto; line-height: 1.6; }
+    
+    .about-content { padding: 60px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    .about-text h2 { font-size: 2rem; color: var(--primary); margin-bottom: 20px; }
+    .about-text p { font-size: 1.05rem; line-height: 1.7; color: #444; margin-bottom: 15px; }
+    .about-image img { width: 100%; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+    
+    .stats-container { background: #f8fafc; padding: 40px 0; margin-bottom: 40px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center; }
+    .stat-item h3 { font-size: 2.5rem; color: var(--primary); margin-bottom: 5px; }
+    .stat-item p { color: #666; font-weight: 500; }
+    
+    @media (max-width: 768px) {
+        .about-content { grid-template-columns: 1fr; }
+        .stats-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-main">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">💻</div>
+          TanHuy<span>Computer</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="about-header">
+    <div class="container">
+        <h1>Về TanHuy Computer</h1>
+        <p>Đồng hành cùng bạn trên mọi hành trình công nghệ. Chúng tôi cam kết mang đến những sản phẩm chất lượng nhất với dịch vụ tận tâm nhất.</p>
+    </div>
+</div>
+
+<main class="container">
+  <div id="dynamic-about-content">
+      <!-- Default content if API fails -->
+      <div class="about-content">
+        <div class="about-text">
+            <h2>Hơn 5 Năm Kinh Nghiệm</h2>
+            <p>Được thành lập từ năm 2019, <strong>TanHuy Computer</strong> đã nhanh chóng khẳng định được vị thế của mình trên thị trường bán lẻ sản phẩm công nghệ tại Việt Nam.</p>
+            <p>Chúng tôi chuyên cung cấp các dòng Laptop Gaming, Laptop Văn Phòng, thiết bị mạng, linh kiện máy tính và phụ kiện chính hãng mang các thương hiệu nổi tiếng như: Asus, Dell, HP, Lenovo, Acer, Apple, MSI...</p>
+            <p>Với phương châm <strong>"Chất lượng - Uy tín - Tận tâm"</strong>, 100% sản phẩm tại TanHuy Computer là hàng chính hãng, nguyên seal, bảo hành dài hạn. Bạn hoàn toàn có thể yên tâm khi mua sắm tại đây.</p>
+        </div>
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="TanHuy Computer Store">
+        </div>
+      </div>
+  </div>
+</main>
+
+<div class="stats-container">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>5+</h3>
+                <p>Năm Kinh Nghiệm</p>
+            </div>
+            <div class="stat-item">
+                <h3>100%</h3>
+                <p>Sản Phẩm Chính Hãng</p>
+            </div>
+            <div class="stat-item">
+                <h3>50.000+</h3>
+                <p>Khách Hàng Tin Dùng</p>
+            </div>
+            <div class="stat-item">
+                <h3>24/7</h3>
+                <p>Hỗ Trợ Tận Tâm</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+    try {
+        const res = await apiCall('/about');
+        if (res && res.data && res.data.content) {
+            // Replace with dynamic content if available
+            // Assumes API returns { content: "...", title: "...", imageUrl: "..." }
+            document.getElementById('dynamic-about-content').innerHTML = `
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>${res.data.title || 'Câu Chuyện Về Chúng Tôi'}</h2>
+                    <div>${res.data.content}</div>
+                </div>
+                <div class="about-image">
+                    <img src="${res.data.imageUrl || 'https://images.unsplash.com/photo-1593640408182-31c70c8268f5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80'}" alt="About Us">
+                </div>
+            </div>`;
+        }
+    } catch (err) {
+        console.log('Using default about content. API error:', err.message);
+    }
+});
+</script>
+</body>
+</html>

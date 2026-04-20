@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Danh mục & Thương hiệu - TanHuy Computer</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+</head>
+<body class="admin-mode">
+
+<!-- Sidebar -->
+<aside class="admin-sidebar">
+    <a href="dashboard.html" class="admin-logo">💻 TanHuy Admin</a>
+    <div style="padding: 15px 20px; font-size: 0.85rem; color: #94a3b8; border-bottom: 1px solid rgba(255,255,255,0.05);">MAIN MENU</div>
+    <ul class="admin-menu">
+        <li><a href="dashboard.html">📊 Dashboard</a></li>
+        <li><a href="products.html">📦 Quản lý Sản phẩm</a></li>
+        <li><a href="orders.html">🛒 Quản lý Đơn hàng</a></li>
+        <li><a href="users.html">👥 Quản lý Users</a></li>
+        <li><a href="coupons.html">🎟️ Quản lý Coupons</a></li>
+        <li><a href="banners.html">🖼️ Quản lý Banners</a></li>
+        <li><a href="reviews.html">⭐ Quản lý Đánh giá</a></li>
+        <li><a href="categories.html" class="active">🏷️ Danh mục & Thương hiệu</a></li>
+        <li style="margin-top: 20px;"><a href="../index.html" style="color: #94a3b8;">⬅ Về trang chủ</a></li>
+    </ul>
+</aside>
+
+<main class="admin-main">
+    <header class="admin-header">
+        <div style="font-weight: 500; font-size: 1.1rem;">Danh mục & Thương hiệu</div>
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <span id="admin-user-name" style="font-weight: 500;">Admin</span>
+            <button class="btn btn-outline btn-sm" onclick="logout()">Đăng xuất</button>
+        </div>
+    </header>
+
+    <div class="admin-content">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+
+            <!-- CATEGORIES CARD -->
+            <div class="admin-card">
+                <div class="admin-card-header" style="display: flex; justify-content: space-between; align-items: center;">
+                    <h3 class="admin-card-title">🏷️ Danh mục sản phẩm</h3>
+                    <button class="btn btn-primary btn-sm" onclick="openCatModal()">+ Thêm</button>
+                </div>
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Tên danh mục</th>
+                                <th>Slug</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="categories-tbody">
+                            <tr><td colspan="4" class="text-center">Đang tải...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- BRANDS CARD -->
+            <div class="admin-card">
+                <div class="admin-card-header" style="display: flex; justify-content: space-between; align-items: center;">
+                    <h3 class="admin-card-title">🔖 Thương hiệu</h3>
+                    <button class="btn btn-primary btn-sm" onclick="openBrandModal()">+ Thêm</button>
+                </div>
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Tên thương hiệu</th>
+                                <th>Slug</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="brands-tbody">
+                            <tr><td colspan="4" class="text-center">Đang tải...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Modal Category -->
+<div class="modal-overlay" id="cat-modal" style="z-index: 999;">
+  <div class="modal admin-modal">
+    <div class="modal-header">
+      <h3 class="modal-title" id="cat-modal-title">Thêm danh mục</h3>
+      <button class="modal-close" onclick="document.getElementById('cat-modal').classList.remove('active')">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="form-category">
+        <input type="hidden" id="cat-id">
+        <div class="form-group">
+            <label class="form-label">Tên danh mục *</label>
+            <input type="text" id="cat-name" class="form-control" required placeholder="Ví dụ: Laptop Gaming">
+        </div>
+        <div class="form-group">
+            <label class="form-label">Slug</label>
+            <input type="text" id="cat-slug" class="form-control" placeholder="laptop-gaming (tự tạo nếu để trống)">
+        </div>
+        <div class="form-group">
+            <label class="form-label">Mô tả</label>
+            <textarea id="cat-desc" class="form-control" rows="3" placeholder="Mô tả ngắn về danh mục..."></textarea>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+            <button type="button" class="btn btn-outline" onclick="document.getElementById('cat-modal').classList.remove('active')">Hủy</button>
+            <button type="submit" class="btn btn-primary">Lưu danh mục</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Brand -->
+<div class="modal-overlay" id="brand-modal" style="z-index: 999;">
+  <div class="modal admin-modal">
+    <div class="modal-header">
+      <h3 class="modal-title" id="brand-modal-title">Thêm thương hiệu</h3>
+      <button class="modal-close" onclick="document.getElementById('brand-modal').classList.remove('active')">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="form-brand">
+        <input type="hidden" id="brand-id">
+        <div class="form-group">
+            <label class="form-label">Tên thương hiệu *</label>
+            <input type="text" id="brand-name" class="form-control" required placeholder="Ví dụ: ASUS">
+        </div>
+        <div class="form-group">
+            <label class="form-label">Slug</label>
+            <input type="text" id="brand-slug" class="form-control" placeholder="asus (tự tạo nếu để trống)">
+        </div>
+        <div class="form-group">
+            <label class="form-label">Logo URL</label>
+            <input type="url" id="brand-logo" class="form-control" placeholder="https://...">
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+            <button type="button" class="btn btn-outline" onclick="document.getElementById('brand-modal').classList.remove('active')">Hủy</button>
+            <button type="submit" class="btn btn-primary">Lưu thương hiệu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/admin.js?v=2"></script>
+</body>
+</html>

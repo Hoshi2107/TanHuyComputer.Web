@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - TanHuy Computer</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+</head>
+<body class="admin-mode">
+
+<!-- Sidebar -->
+<aside class="admin-sidebar">
+    <a href="dashboard.html" class="admin-logo">
+        💻 TanHuy Admin
+    </a>
+    <div style="padding: 15px 20px; font-size: 0.85rem; color: #94a3b8; border-bottom: 1px solid rgba(255,255,255,0.05);">MAIN MENU</div>
+    <ul class="admin-menu">
+        <li><a href="dashboard.html" class="active">📊 Dashboard</a></li>
+        <li><a href="products.html">📦 Quản lý Sản phẩm</a></li>
+        <li><a href="orders.html">🛒 Quản lý Đơn hàng</a></li>
+        <li><a href="users.html">👥 Quản lý Users</a></li>
+        <li><a href="coupons.html">🎟️ Quản lý Coupons</a></li>
+        <li><a href="banners.html">🖼️ Quản lý Banners</a></li>
+        <li><a href="reviews.html">⭐ Quản lý Đánh giá</a></li>
+        <li><a href="categories.html">🏷️ Danh mục & Thương hiệu</a></li>
+        <li style="margin-top: 20px;"><a href="../index.html" style="color: #94a3b8;">⬅ Về trang chủ</a></li>
+    </ul>
+</aside>
+
+<!-- Main area -->
+<main class="admin-main">
+    <header class="admin-header">
+        <div style="font-weight: 500; font-size: 1.1rem;">Tổng Quan</div>
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <span id="admin-user-name" style="font-weight: 500;">Admin</span>
+            <button class="btn btn-outline btn-sm" onclick="logout()">Đăng xuất</button>
+        </div>
+    </header>
+
+    <div class="admin-content">
+        <!-- Stats -->
+        <div class="stat-cards">
+            <div class="stat-card">
+                <h3>Tổng đơn hàng</h3>
+                <div class="stat-value" id="stat-orders">...</div>
+            </div>
+            <div class="stat-card">
+                <h3>Tổng doanh thu</h3>
+                <div class="stat-value" id="stat-revenue-today" style="color: #16a34a;">...</div>
+            </div>
+            <div class="stat-card">
+                <h3>Đơn chờ xử lý</h3>
+                <div class="stat-value" id="stat-revenue-month">...</div>
+            </div>
+            <div class="stat-card" style="border-left-color: #dc2626;">
+                <h3>Sản phẩm sắp hết hàng</h3>
+                <div class="stat-value" id="stat-low-stock" style="color: #dc2626;">...</div>
+            </div>
+        </div>
+
+        <!-- Charts & Tables -->
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 20px;">
+            <!-- Chart -->
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <h3 class="admin-card-title">Doanh Thu 7 Ngày Gần Nhất</h3>
+                </div>
+                <div style="height: 300px;">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Recent Orders -->
+            <div class="admin-card">
+                <div class="admin-card-header">
+                    <h3 class="admin-card-title">Đơn hàng mới nhất</h3>
+                </div>
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Mã Đơn</th>
+                                <th>Tổng Tiền</th>
+                                <th>Trạng Thái</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-orders-tbody">
+                            <tr><td colspan="3" style="text-align:center;">Đang tải...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/admin.js?v=2"></script>
+</body>
+</html>

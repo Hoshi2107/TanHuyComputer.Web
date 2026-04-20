@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý Đánh giá - TanHuy Computer</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+</head>
+<body class="admin-mode">
+
+<!-- Sidebar -->
+<aside class="admin-sidebar">
+    <a href="dashboard.html" class="admin-logo">💻 TanHuy Admin</a>
+    <div style="padding: 15px 20px; font-size: 0.85rem; color: #94a3b8; border-bottom: 1px solid rgba(255,255,255,0.05);">MAIN MENU</div>
+    <ul class="admin-menu">
+        <li><a href="dashboard.html">📊 Dashboard</a></li>
+        <li><a href="products.html">📦 Quản lý Sản phẩm</a></li>
+        <li><a href="orders.html">🛒 Quản lý Đơn hàng</a></li>
+        <li><a href="users.html">👥 Quản lý Users</a></li>
+        <li><a href="coupons.html">🎟️ Quản lý Coupons</a></li>
+        <li><a href="banners.html">🖼️ Quản lý Banners</a></li>
+        <li><a href="reviews.html" class="active">⭐ Quản lý Đánh giá</a></li>
+        <li><a href="categories.html">🏷️ Danh mục & Thương hiệu</a></li>
+        <li style="margin-top: 20px;"><a href="../index.html" style="color: #94a3b8;">⬅ Về trang chủ</a></li>
+    </ul>
+</aside>
+
+<main class="admin-main">
+    <header class="admin-header">
+        <div style="font-weight: 500; font-size: 1.1rem;">Quản lý Đánh giá</div>
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <span id="admin-user-name" style="font-weight: 500;">Admin</span>
+            <button class="btn btn-outline btn-sm" onclick="logout()">Đăng xuất</button>
+        </div>
+    </header>
+
+    <div class="admin-content">
+        <div class="admin-card">
+            <!-- Filter bar -->
+            <div class="flex-table-header" style="margin-bottom: 20px;">
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <label style="font-weight: 500;">Trạng thái:</label>
+                    <select id="rev-filter-status" class="form-control" style="width: 180px;">
+                        <option value="">Tất cả</option>
+                        <option value="pending" selected>Chờ duyệt</option>
+                        <option value="approved">Đã duyệt</option>
+                    </select>
+                    <input type="number" id="rev-filter-product" class="form-control" placeholder="Lọc theo Product ID" style="width: 200px;">
+                    <button class="btn btn-outline" id="btn-rev-search">Lọc</button>
+                </div>
+                <div id="rev-count-badge" style="font-size: 0.9rem; color: #64748b;"></div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th width="60">ID</th>
+                            <th>Sản phẩm</th>
+                            <th>Người dùng</th>
+                            <th width="100">Sao</th>
+                            <th>Nội dung</th>
+                            <th width="110">Ngày tạo</th>
+                            <th width="100">Trạng thái</th>
+                            <th width="130">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reviews-tbody">
+                        <tr><td colspan="8" class="text-center">Đang tải...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="pagination" id="reviews-pagination"></div>
+        </div>
+    </div>
+</main>
+
+<script src="../js/api.js"></script>
+<script src="../js/admin.js?v=2"></script>
+</body>
+</html>

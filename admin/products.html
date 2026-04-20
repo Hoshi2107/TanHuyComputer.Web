@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý Sản phẩm - TanHuy Computer</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+</head>
+<body class="admin-mode">
+
+<!-- Sidebar -->
+<aside class="admin-sidebar">
+    <a href="dashboard.html" class="admin-logo">💻 TanHuy Admin</a>
+    <div style="padding: 15px 20px; font-size: 0.85rem; color: #94a3b8; border-bottom: 1px solid rgba(255,255,255,0.05);">MAIN MENU</div>
+    <ul class="admin-menu">
+        <li><a href="dashboard.html">📊 Dashboard</a></li>
+        <li><a href="products.html" class="active">📦 Quản lý Sản phẩm</a></li>
+        <li><a href="orders.html">🛒 Quản lý Đơn hàng</a></li>
+        <li><a href="users.html">👥 Quản lý Users</a></li>
+        <li><a href="coupons.html">🎟️ Quản lý Coupons</a></li>
+        <li><a href="banners.html">🖼️ Quản lý Banners</a></li>
+        <li><a href="reviews.html">⭐ Quản lý Đánh giá</a></li>
+        <li><a href="categories.html">🏷️ Danh mục & Thương hiệu</a></li>
+        <li style="margin-top: 20px;"><a href="../index.html" style="color: #94a3b8;">⬅ Về trang chủ</a></li>
+    </ul>
+</aside>
+
+<main class="admin-main">
+    <header class="admin-header">
+        <div style="font-weight: 500; font-size: 1.1rem;">Quản lý Sản phẩm</div>
+        <div style="display: flex; align-items: center; gap: 15px;">
+            <span id="admin-user-name" style="font-weight: 500;">Admin</span>
+            <button class="btn btn-outline btn-sm" onclick="logout()">Đăng xuất</button>
+        </div>
+    </header>
+
+    <div class="admin-content">
+        <div class="admin-card">
+            <div class="flex-table-header">
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" id="prd-search" class="form-control" placeholder="Tìm tên sản phẩm..." style="width: 250px;">
+                    <button class="btn btn-outline" id="btn-prd-search">Tìm kiếm</button>
+                </div>
+                <button class="btn btn-primary" onclick="openProductModal()">+ Thêm sản phẩm</button>
+            </div>
+
+            <div class="table-responsive">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th width="60">STT</th>
+                            <th width="300">Tên Sản Phẩm</th>
+                            <th>Giá Bán</th>
+                            <th>Tồn Kho</th>
+                            <th>Nổi Bật</th>
+                            <th>Thao Tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="products-tbody">
+                        <tr><td colspan="6" class="text-center">Đang tải...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="pagination" id="products-pagination"></div>
+        </div>
+    </div>
+</main>
+
+<!-- Modal Product -->
+<div class="modal-overlay" id="product-modal" style="z-index: 999;">
+  <div class="modal admin-modal">
+    <div class="modal-header">
+      <h3 class="modal-title" id="prd-modal-title">Thêm sản phẩm</h3>
+      <button class="modal-close" onclick="document.getElementById('product-modal').classList.remove('active')">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="form-product">
+        <input type="hidden" id="prd-id">
+        <div class="form-group">
+            <label class="form-label">Tên sản phẩm *</label>
+            <input type="text" id="prd-name" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Slug</label>
+            <input type="text" id="prd-slug" class="form-control">
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+            <div class="form-group">
+                <label class="form-label">Giá gốc *</label>
+                <input type="number" id="prd-price" class="form-control" required min="0">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Giá KM</label>
+                <input type="number" id="prd-sale-price" class="form-control" min="0">
+            </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+            <div class="form-group">
+                <label class="form-label">Danh mục *</label>
+                <select id="prd-category" class="form-control" required>
+                    <option value="">Đang tải...</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Thương hiệu *</label>
+                <select id="prd-brand" class="form-control" required>
+                    <option value="">Đang tải...</option>
+                </select>
+            </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+            <div class="form-group">
+                <label class="form-label">Tồn kho *</label>
+                <input type="number" id="prd-stock" class="form-control" required min="0">
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Link ảnh đại diện</label>
+            <input type="url" id="prd-thumbnail" class="form-control">
+        </div>
+        <div class="form-group">
+            <label class="form-label">Mô tả ngắn</label>
+            <textarea id="prd-desc" class="form-control" rows="3"></textarea>
+        </div>
+        <div class="form-group">
+            <label class="form-label">⚙️ Thông số kỹ thuật</label>
+            <p style="font-size: 0.8rem; color: #888; margin: 0 0 6px 0;">
+                Nhập mỗi dòng một thông số theo định dạng: <strong>Tên thông số: Giá trị</strong><br>
+                Ví dụ: <code>CPU: Intel Core i7-13700H</code> | <code>RAM: 16GB DDR5</code>
+            </p>
+            <textarea id="prd-specs" class="form-control" rows="8" 
+                placeholder="CPU: Intel Core i7-13700H&#10;RAM: 16GB DDR5 4800MHz&#10;Ổ cứng: 512GB NVMe SSD&#10;Màn hình: 15.6 inch FHD 144Hz&#10;Card đồ họa: NVIDIA GeForce RTX 4060 8GB&#10;Hệ điều hành: Windows 11 Home&#10;Pin: 90Wh&#10;Trọng lượng: 2.2 kg"></textarea>
+        </div>
+        <div class="form-group">
+            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                <input type="checkbox" id="prd-featured"> Sản phẩm nổi bật
+            </label>
+        </div>
+        <div class="form-group">
+            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                <input type="checkbox" id="prd-active" checked> Đang hiển thị
+            </label>
+        </div>
+        
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+            <button type="button" class="btn btn-outline" onclick="document.getElementById('product-modal').classList.remove('active')">Hủy</button>
+            <button type="submit" class="btn btn-primary" id="btn-save-prd">Lưu thông tin</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/admin.js?v=2"></script>
+</body>
+</html>
